@@ -23,7 +23,7 @@ def cli(argv: Sequence[str] = sys.argv) -> None:
     """Entry point."""
     parser = global_parser()
     parser.add_argument(
-        "--input_type",
+        "--input-type",
         type=str,
         help="""
         Input type if it cannot be determined from input_file.
@@ -34,7 +34,7 @@ def cli(argv: Sequence[str] = sys.argv) -> None:
 
     args, _ = parser.parse_known_args(argv[1:])
 
-    input_file = Path(args.input_file).absolute()
+    input_files = [Path(ifile).absolute() for ifile in args.input_files]
 
     metadata_file = args.metadata_file
     if metadata_file not in [None, ""]:
@@ -44,10 +44,11 @@ def cli(argv: Sequence[str] = sys.argv) -> None:
 
     set_verbosity(args.verbosity)
 
-    edf2bids(
-        input_file=input_file,
-        metadata_file=metadata_file,
-        output_dir=output_dir,
-        interactive=args.interactive,
-        force=args.force,
-    )
+    for input_file in input_files:
+        edf2bids(
+            input_file=input_file,
+            metadata_file=metadata_file,
+            output_dir=output_dir,
+            interactive=args.interactive,
+            force=args.force,
+        )
