@@ -26,15 +26,16 @@ def global_parser() -> ArgumentParser:
         version=f"{__version__}",
     )
     parser.add_argument(
-        "--input_file",
+        "--input-files",
         type=str,
         help="""
-        Path to the input file to convert.
+        Path to the input file(s) to convert.
         """,
+        nargs="+",
         required=True,
     )
     parser.add_argument(
-        "--metadata_file",
+        "--metadata-file",
         type=str,
         help="""
         Path to the a yaml file containing extra metadata.
@@ -43,7 +44,7 @@ def global_parser() -> ArgumentParser:
         default=None,
     )
     parser.add_argument(
-        "--output_dir",
+        "--output-dir",
         type=str,
         help="""
         Path to output directory.
@@ -68,7 +69,6 @@ def global_parser() -> ArgumentParser:
         choices=[0, 1, 2, 3],
         default=2,
         type=int,
-        nargs=2,
     )
     parser.add_argument(
         "-f",

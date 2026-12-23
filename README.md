@@ -52,28 +52,38 @@ pip install .
 ### Run code
 
 ```bash
-eye2bids --input_file INPUT_FILE --metadata_file METADATA_FILE
+eye2bids --input-files INPUT_FILE --metadata-file METADATA_FILE
 ```
 
-    Usage: eye2bids [-h] [-v] --input_file INPUT_FILE --metadata_file METADATA_FILE [--output_dir OUTPUT_DIR] [-i] [--verbosity {0,1,2,3}]
-                    [--input_type INPUT_TYPE]
+Several files can be converted in one call.
+The same metadata file and output directory are used for all of them:
+
+```bash
+eye2bids --input-files INPUT_FILE_1 INPUT_FILE_2 --metadata-file METADATA_FILE --output-dir OUTPUT_DIR
+```
+
+    Usage: eye2bids [-h] [-v] --input-files INPUT_FILES [INPUT_FILES ...]
+                    [--metadata-file METADATA_FILE] [--output-dir OUTPUT_DIR] [-i]
+                    [--verbosity {0,1,2,3}] [-f] [--input-type INPUT_TYPE]
 
     Converts eyetracking data to a BIDS compatible format.
 
     Options:
-    -h, --help            show this help message and exit
-    -v, --version         show program's version number and exit
-    --input_file INPUT_FILE
-                            Path to the input file to convert.
-    --metadata_file METADATA_FILE
+      -h, --help            show this help message and exit
+      -v, --version         show program's version number and exit
+      --input-files INPUT_FILES [INPUT_FILES ...]
+                            Path to the input file(s) to convert.
+      --metadata-file METADATA_FILE
                             Path to the a yaml file containing extra metadata.
-    --output_dir OUTPUT_DIR
+      --output-dir OUTPUT_DIR
                             Path to output directory.
-    -i, --interactive     To run in interactive mode.
-    --verbosity {0,1,2,3}
+      -i, --interactive     To run in interactive mode.
+      --verbosity {0,1,2,3}
                             Verbosity level.
-    --input_type INPUT_TYPE
-                            Input type if it cannot be determined from input_file.
+      -f, --force           To run the converter without passing a metadata.yml file. Creates an
+                            invalid BIDS dataset.
+      --input-type INPUT_TYPE
+                            Input type if it cannot be determined from the input files.
 
 ## Docker
 
