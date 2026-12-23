@@ -56,7 +56,8 @@ RUN apt-get update \
         -o /etc/apt/sources.list.d/SR_Research_repo.sources \
     && apt-get update \
     && apt-get install -y --no-install-recommends eyelink-display-software \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/share/EyeLink
 
 # The venv is created in the builder at /opt/venv, so it must be copied to the
 # same path (its scripts reference that absolute path).
