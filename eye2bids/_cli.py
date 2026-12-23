@@ -11,10 +11,8 @@ from eye2bids.logger import eye2bids_logger
 e2b_log = eye2bids_logger()
 
 
-def set_verbosity(verbosity: int | list[int]) -> None:
+def set_verbosity(verbosity: int) -> None:
     """Set verbosity level."""
-    if isinstance(verbosity, list):
-        verbosity = verbosity[0]
     verbosity_map = {0: "ERROR", 1: "WARNING", 2: "INFO", 3: "DEBUG"}
     e2b_log.setLevel(verbosity_map[verbosity])
 
@@ -26,13 +24,13 @@ def cli(argv: Sequence[str] = sys.argv) -> None:
         "--input-type",
         type=str,
         help="""
-        Input type if it cannot be determined from input_file.
+        Input type if it cannot be determined from the input files.
         """,
         required=False,
         default=None,
     )
 
-    args, _ = parser.parse_known_args(argv[1:])
+    args = parser.parse_args(argv[1:])
 
     input_files = [Path(ifile).absolute() for ifile in args.input_files]
 

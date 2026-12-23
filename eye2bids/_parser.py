@@ -29,7 +29,7 @@ def global_parser() -> ArgumentParser:
         "--input-files",
         type=str,
         help="""
-        Path to the input file to convert.
+        Path to the input file(s) to convert.
         """,
         nargs="+",
         required=True,
@@ -69,7 +69,6 @@ def global_parser() -> ArgumentParser:
         choices=[0, 1, 2, 3],
         default=2,
         type=int,
-        nargs=2,
     )
     parser.add_argument(
         "-f",
